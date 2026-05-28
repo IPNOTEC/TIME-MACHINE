@@ -3,977 +3,1333 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>AKARSH'S TIME MACHINE | IPNOTEC CORP</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <title>IPNOTEC TIMEMACHINE | Interactive Story Builder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --violet: #BF5FFF;
-            --cyan: #00F3FF;
-            --green: #39FF14;
-            --yellow: #FFE600;
-            --orange: #FF8C00;
-            --red: #FF3C5F;
-            --pink: #FF6EB4;
-            --dark: #07091A;
-            --card: rgba(13, 17, 45, 0.92);
-            --border: rgba(0, 243, 255, 0.25);
-            --glow-cyan: 0 0 18px rgba(0,243,255,0.55);
-            --glow-green: 0 0 18px rgba(57,255,20,0.55);
-            --glow-violet: 0 0 18px rgba(191,95,255,0.55);
+            --violet: #8F00FF;
+            --indigo: #0070C0;
+            --blue: #00B0F0;
+            --green: #00FF00;
+            --yellow: #FFFF00;
+            --orange: #FF6900;
+            --red: #FF0000;
+            --white: #FFFFFF;
+            --black: #000000;
+            --dark-bg: #0a0a0a;
+            --grid-color: rgba(0, 150, 255, 0.1);
+            --neon-cyan: #00f3ff;
+            --neon-glow: 0 0 10px currentColor;
+            --font-size-large: 2.5rem;
+            --font-size-medium: 1.8rem;
+            --font-size-small: 1.4rem;
+            --transition: all 0.3s ease;
         }
-
-        * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-
-        html, body {
-            width:100%; height:100%;
-            background: var(--dark);
-            color:#fff;
-            font-family:'Nunito', sans-serif;
-            overflow-x:hidden;
-            touch-action:manipulation;
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
-
-        /* ── STARFIELD ── */
-        #starfield {
-            position:fixed; inset:0; z-index:0; pointer-events:none;
-            background: radial-gradient(ellipse at 50% 20%, #0d1a3a 0%, #07091A 70%);
-            overflow:hidden;
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: #111;
+            color: var(--white);
+            height: 100vh;
+            width: 100vw;
+            touch-action: manipulation;
+            overflow: hidden;
+            position: fixed;
         }
-        .star {
-            position:absolute; border-radius:50%;
-            background:#fff; animation:twinkle var(--d,3s) infinite alternate ease-in-out;
+        
+        .time-machine-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-bg);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
-        @keyframes twinkle { from{opacity:.1} to{opacity:.9} }
-
-        /* ── SCAN LINE ── */
-        .scanline {
-            position:fixed; left:0; width:100%; height:3px;
-            background:linear-gradient(90deg,transparent,var(--cyan),transparent);
-            filter:blur(1px); opacity:.6;
-            animation:scan 7s linear infinite; z-index:1; pointer-events:none;
+        
+        .time-machine-screen {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, 
+                rgba(0, 46, 73, 0.8) 0%, 
+                rgba(0, 7, 14, 0.9) 70%);
+            overflow: hidden;
         }
-        @keyframes scan { 0%{top:-2%} 100%{top:102%} }
-
-        /* ── WRAPPER ── */
-        #wrapper {
-            position:relative; z-index:2;
-            min-height:100vh; display:flex; flex-direction:column; align-items:center;
+        
+        .cyber-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 0.3;
         }
-
-        /* ── SPLASH SCREEN ── */
-        #splash {
-            display:flex; flex-direction:column; align-items:center; justify-content:center;
-            min-height:100vh; padding:30px 20px; text-align:center;
+        
+        .main-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 25px;
+            z-index: 2;
         }
-
-        .badge {
-            font-family:'Orbitron', sans-serif; font-size:.65rem; letter-spacing:3px;
-            color:var(--cyan); border:1px solid var(--cyan); border-radius:20px;
-            padding:4px 14px; margin-bottom:22px; opacity:.8;
-            text-shadow:var(--glow-cyan);
+        
+        .logo-section {
+            text-align: center;
+            margin-top: 30px;
         }
-
-        .logo-title {
-            font-family:'Orbitron', sans-serif;
-            font-size:clamp(1.8rem,8vw,3.2rem);
-            font-weight:900; line-height:1.1;
-            background:linear-gradient(135deg,#fff 0%,var(--cyan) 50%,var(--violet) 100%);
-            -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-            letter-spacing:2px; margin-bottom:8px;
-            filter:drop-shadow(0 0 20px rgba(0,243,255,0.4));
-            animation:titlePulse 4s ease-in-out infinite alternate;
+        
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: var(--font-size-large);
+            color: var(--neon-cyan);
+            text-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+            letter-spacing: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            animation: pulse 4s infinite alternate;
         }
-        @keyframes titlePulse {
-            from{filter:drop-shadow(0 0 12px rgba(0,243,255,0.3))}
-            to  {filter:drop-shadow(0 0 30px rgba(0,243,255,0.7))}
+        
+        @keyframes pulse {
+            0% { text-shadow: 0 0 20px rgba(0, 243, 255, 0.5); }
+            100% { text-shadow: 0 0 30px rgba(0, 243, 255, 0.8); }
         }
-
-        .logo-sub {
-            font-family:'Orbitron', sans-serif;
-            font-size:clamp(.7rem,3vw,1rem); letter-spacing:4px;
-            color:var(--yellow); margin-bottom:30px; opacity:.9;
+        
+        .tagline {
+            font-family: 'Orbitron', sans-serif;
+            font-size: var(--font-size-medium);
+            color: var(--white);
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            opacity: 0.8;
         }
-
-        /* ── HYPNOTIC VORTEX ── */
-        .hypno-wrap {
-            position:relative; width:220px; height:220px;
-            margin:0 auto 30px; flex-shrink:0;
+        
+        .terminal-window {
+            width: 95%;
+            height: 300px;
+            background: rgba(10, 10, 10, 0.7);
+            border: 2px solid rgba(0, 243, 255, 0.3);
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+            overflow: hidden;
+            position: relative;
+            display: none;
         }
-
-        /* Outer glow halo */
-        .hypno-wrap::before {
-            content:''; position:absolute;
-            inset:-18px; border-radius:50%;
-            background:radial-gradient(circle, rgba(0,243,255,0.18) 0%, transparent 70%);
-            animation:haloPulse 3s ease-in-out infinite alternate;
-            pointer-events:none;
+        
+        .terminal-header {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 12px 15px;
+            border-bottom: 2px solid rgba(0, 243, 255, 0.2);
+            display: flex;
+            align-items: center;
         }
-        @keyframes haloPulse {
-            from { transform:scale(.9); opacity:.5; }
-            to   { transform:scale(1.1); opacity:1;  }
+        
+        .terminal-buttons {
+            display: flex;
+            gap: 8px;
         }
-
-        /* SVG canvas */
-        .hypno-svg {
-            width:100%; height:100%;
-            animation:hypnoSpin 12s linear infinite;
-            filter:drop-shadow(0 0 14px rgba(0,243,255,0.7));
+        
+        .terminal-btn {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
         }
-        @keyframes hypnoSpin { to { transform:rotate(360deg); } }
-
-        /* Rings inside SVG — counter-spin layers via CSS */
-        .ring-a { animation:hypnoSpin 8s linear infinite; transform-origin:110px 110px; }
-        .ring-b { animation:hypnoSpin 5s linear infinite reverse; transform-origin:110px 110px; }
-        .ring-c { animation:hypnoSpin 3s linear infinite; transform-origin:110px 110px; }
-
-        /* Outer spinner rings (DOM) */
-        .spin-ring {
-            position:absolute; border-radius:50%;
-            border:2.5px solid transparent; pointer-events:none;
+        
+        .btn-red { background: #FF5F56; }
+        .btn-yellow { background: #FFBD2E; }
+        .btn-green { background: #27C93F; }
+        
+        .terminal-title {
+            flex-grow: 1;
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: var(--font-size-small);
+            letter-spacing: 2px;
+            color: var(--neon-cyan);
         }
-        .sr1 {
-            inset:0;
-            border-top-color:var(--cyan); border-right-color:rgba(0,243,255,.3);
-            animation:hypnoSpin 3s linear infinite;
-            box-shadow:0 0 18px rgba(0,243,255,.4);
+        
+        .terminal-body {
+            padding: 15px;
+            height: calc(100% - 46px);
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: var(--font-size-small);
+            line-height: 1.6;
         }
-        .sr2 {
-            inset:12px;
-            border-bottom-color:var(--violet); border-left-color:rgba(191,95,255,.3);
-            animation:hypnoSpin 2s linear infinite reverse;
-            box-shadow:0 0 14px rgba(191,95,255,.4);
+        
+        .command {
+            color: var(--green);
+            margin-bottom: 12px;
+            font-size: var(--font-size-small);
         }
-        .sr3 {
-            inset:24px;
-            border-top-color:var(--green); border-right-color:rgba(57,255,20,.3);
-            animation:hypnoSpin 4s linear infinite;
-            box-shadow:0 0 10px rgba(57,255,20,.4);
+        
+        .response {
+            margin-bottom: 15px;
+            white-space: pre-wrap;
+            font-size: var(--font-size-small);
         }
-        .sr4 {
-            inset:36px;
-            border-bottom-color:var(--yellow); border-left-color:rgba(255,230,0,.3);
-            animation:hypnoSpin 1.5s linear infinite reverse;
+        
+        .violet { color: var(--violet); }
+        .indigo { color: var(--indigo); }
+        .blue { color: var(--blue); }
+        .green { color: var(--green); }
+        .yellow { color: var(--yellow); }
+        .orange { color: var(--orange); }
+        .red { color: var(--red); }
+        .white { color: var(--white); }
+        .grey { color: #888; }
+        
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background-color: var(--green);
+            animation: blink 1s infinite;
+            vertical-align: middle;
         }
-        .sr5 {
-            inset:48px;
-            border-top-color:var(--orange); border-right-color:rgba(255,140,0,.3);
-            animation:hypnoSpin 2.5s linear infinite;
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
         }
-
-        /* Centre icon */
-        .hypno-center {
-            position:absolute; inset:0;
-            display:flex; align-items:center; justify-content:center;
-            font-size:2.6rem; z-index:2;
-            filter:drop-shadow(0 0 12px var(--cyan));
-            animation:iconBob 2s ease-in-out infinite alternate;
-        }
-        @keyframes iconBob { from{transform:scale(.88)} to{transform:scale(1.12)} }
-
-        .splash-desc {
-            font-size:clamp(1rem,4vw,1.2rem); color:rgba(255,255,255,.75);
-            max-width:360px; line-height:1.7; margin-bottom:34px;
-        }
-        .splash-desc strong { color:var(--yellow); }
-
-        .big-btn {
-            font-family:'Orbitron', sans-serif;
-            font-size:clamp(1rem,4.5vw,1.3rem); letter-spacing:2px;
-            padding:16px 40px; border-radius:50px;
-            border:2px solid var(--cyan);
-            background:linear-gradient(135deg,rgba(0,243,255,.1),rgba(191,95,255,.1));
-            color:var(--cyan); cursor:pointer;
-            transition:all .3s ease;
-            box-shadow:var(--glow-cyan), inset 0 0 20px rgba(0,243,255,0.05);
-            position:relative; overflow:hidden;
-        }
-        .big-btn::before {
-            content:''; position:absolute; inset:0;
-            background:linear-gradient(90deg,transparent,rgba(0,243,255,.3),transparent);
-            transform:translateX(-100%); transition:transform .5s ease;
-        }
-        .big-btn:hover::before, .big-btn:active::before { transform:translateX(100%); }
-        .big-btn:hover, .big-btn:active {
-            background:linear-gradient(135deg,rgba(0,243,255,.2),rgba(191,95,255,.2));
-            box-shadow:0 0 35px rgba(0,243,255,.7), inset 0 0 20px rgba(0,243,255,.1);
-            transform:translateY(-2px);
-        }
-
-        /* ── QUESTIONS SCREEN ── */
-        #questScreen {
-            display:none; width:100%; max-width:520px;
-            padding:20px 16px 40px; margin:0 auto;
-        }
-
-        .q-header {
-            text-align:center; padding:20px 0 24px;
-        }
-        .q-header h2 {
-            font-family:'Orbitron', sans-serif;
-            font-size:clamp(1.1rem,5vw,1.5rem);
-            background:linear-gradient(135deg,var(--cyan),var(--violet));
-            -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-            margin-bottom:6px;
-        }
-        .q-header p { font-size:.95rem; color:rgba(255,255,255,.6); }
-
-        /* progress */
-        .progress-bar {
-            width:100%; height:6px; background:rgba(255,255,255,.1);
-            border-radius:3px; margin-bottom:22px; overflow:hidden;
-        }
-        .progress-fill {
-            height:100%; width:0%;
-            background:linear-gradient(90deg,var(--cyan),var(--violet));
-            border-radius:3px; transition:width .5s ease;
-            box-shadow:0 0 10px var(--cyan);
-        }
-
-        /* question card */
-        .q-card {
-            background:var(--card);
-            border:1px solid var(--border);
-            border-radius:18px; padding:18px 16px 16px;
-            margin-bottom:14px;
-            box-shadow:0 4px 24px rgba(0,0,0,.4);
-            transition:border-color .3s;
-        }
-        .q-card:focus-within {
-            border-color:rgba(0,243,255,.6);
-            box-shadow:var(--glow-cyan), 0 4px 24px rgba(0,0,0,.4);
-        }
-
-        .q-num {
-            display:inline-flex; align-items:center; justify-content:center;
-            width:28px; height:28px; border-radius:50%;
-            background:linear-gradient(135deg,var(--violet),var(--cyan));
-            font-family:'Orbitron', sans-serif; font-size:.75rem; font-weight:700;
-            margin-bottom:8px; flex-shrink:0;
-        }
-
-        .q-label {
-            font-size:1rem; font-weight:800; color:#fff;
-            margin-bottom:12px; line-height:1.4; display:block;
-        }
-
-        .q-input {
-            width:100%; padding:11px 14px;
-            background:rgba(0,0,0,.5); border:1px solid rgba(255,255,255,.15);
-            border-radius:10px; color:#fff; font-family:'Nunito',sans-serif;
-            font-size:1rem; font-weight:600; outline:none;
-            transition:border-color .3s, box-shadow .3s;
-            resize:none;
-        }
-        .q-input::placeholder { color:rgba(255,255,255,.3); font-weight:400; }
-        .q-input:focus {
-            border-color:var(--cyan);
-            box-shadow:0 0 12px rgba(0,243,255,.3);
-        }
-
-        .btn-row { display:flex; gap:8px; margin-top:10px; }
-
-        .ex-btn {
-            flex:1; padding:9px 6px; border-radius:8px;
-            border:1.5px solid var(--yellow);
-            background:rgba(255,230,0,.07);
-            color:var(--yellow); font-family:'Nunito',sans-serif;
-            font-size:.88rem; font-weight:800; cursor:pointer;
-            transition:all .25s; letter-spacing:.5px;
-        }
-        .ex-btn:hover, .ex-btn:active {
-            background:rgba(255,230,0,.18);
-            box-shadow:0 0 12px rgba(255,230,0,.4);
-        }
-
-        .rand-btn {
-            flex:1; padding:9px 6px; border-radius:8px;
-            border:1.5px solid var(--orange);
-            background:rgba(255,140,0,.07);
-            color:var(--orange); font-family:'Nunito',sans-serif;
-            font-size:.88rem; font-weight:800; cursor:pointer;
-            transition:all .25s; letter-spacing:.5px;
-        }
-        .rand-btn:hover, .rand-btn:active {
-            background:rgba(255,140,0,.18);
-            box-shadow:0 0 12px rgba(255,140,0,.4);
-        }
-
-        /* example tooltip */
-        .ex-tip {
-            display:none; background:rgba(255,230,0,.1);
-            border:1px solid rgba(255,230,0,.4); border-radius:8px;
-            padding:8px 12px; margin-top:8px;
-            font-size:.9rem; color:var(--yellow); line-height:1.5;
-        }
-        .ex-tip.show { display:block; }
-        .ex-tip strong { color:#fff; }
-
-        .submit-all-btn {
-            width:100%; padding:17px; border-radius:14px;
-            border:none; cursor:pointer; margin-top:10px;
-            font-family:'Orbitron', sans-serif; font-size:1.05rem; letter-spacing:1.5px;
-            background:linear-gradient(135deg,var(--green),var(--cyan));
-            color:#07091A; font-weight:900;
-            box-shadow:var(--glow-green);
-            transition:all .3s;
-        }
-        .submit-all-btn:hover, .submit-all-btn:active {
-            transform:translateY(-2px);
-            box-shadow:0 0 35px rgba(57,255,20,.6);
-        }
-
-        /* ── RESULT SCREEN ── */
-        #resultScreen {
-            display:none; width:100%; max-width:520px;
-            padding:20px 16px 50px; margin:0 auto;
-        }
-
-        .result-header {
-            text-align:center; padding:20px 0 10px;
-        }
-        .result-header .emoji { font-size:3rem; margin-bottom:8px; display:block; }
-        .result-header h2 {
-            font-family:'Orbitron', sans-serif;
-            font-size:clamp(1.2rem,5.5vw,1.7rem);
-            background:linear-gradient(135deg,var(--yellow),var(--orange),var(--red));
-            -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-            margin-bottom:6px;
-        }
-        .result-header p { font-size:.95rem; color:rgba(255,255,255,.65); }
-
-        .result-card {
-            background:var(--card); border:1px solid var(--border);
-            border-radius:18px; padding:20px; margin-bottom:14px;
-            box-shadow:0 4px 24px rgba(0,0,0,.4);
-        }
-        .result-card h3 {
-            font-family:'Orbitron', sans-serif;
-            font-size:.85rem; letter-spacing:2px; color:var(--cyan);
-            margin-bottom:10px; padding-bottom:8px;
-            border-bottom:1px solid rgba(0,243,255,.2);
-        }
-        .result-card p {
-            font-size:1.05rem; font-weight:700; line-height:1.7;
-            color:rgba(255,255,255,.9);
-        }
-        .result-card .highlight { color:var(--yellow); }
-
-        /* big copy box */
-        .prompt-box {
-            background:rgba(0,0,0,.6); border:2px solid var(--green);
-            border-radius:14px; padding:16px;
-            font-family:'Courier New', monospace; font-size:.88rem;
-            line-height:1.7; color:rgba(255,255,255,.85);
-            box-shadow:var(--glow-green);
-            white-space:pre-wrap; word-break:break-word;
-            max-height:220px; overflow-y:auto;
-        }
-
-        .copy-instruction {
-            background:linear-gradient(135deg,rgba(57,255,20,.12),rgba(0,243,255,.08));
-            border:1.5px solid var(--green); border-radius:14px;
-            padding:16px; margin-bottom:14px; text-align:center;
-        }
-        .copy-instruction .ci-emoji { font-size:2rem; margin-bottom:6px; display:block; }
-        .copy-instruction h3 {
-            font-family:'Orbitron', sans-serif; font-size:.9rem; letter-spacing:1px;
-            color:var(--green); margin-bottom:6px;
-        }
-        .copy-instruction p {
-            font-size:.95rem; color:rgba(255,255,255,.8); line-height:1.6;
-        }
-        .copy-instruction strong { color:var(--yellow); }
-
-        .copy-btn {
-            width:100%; padding:17px; border-radius:14px;
-            border:none; cursor:pointer; margin-bottom:10px;
-            font-family:'Orbitron', sans-serif; font-size:1.05rem; letter-spacing:1.5px;
-            background:linear-gradient(135deg,var(--green),#00c9b1);
-            color:#07091A; font-weight:900;
-            box-shadow:var(--glow-green);
-            transition:all .3s; position:relative; overflow:hidden;
-        }
-        .copy-btn.copied {
-            background:linear-gradient(135deg,var(--yellow),var(--orange));
-        }
-        .copy-btn:hover, .copy-btn:active { transform:translateY(-2px); }
-
-        .restart-btn {
-            width:100%; padding:14px; border-radius:14px;
-            background:transparent; border:2px solid var(--violet);
-            color:var(--violet); font-family:'Orbitron', sans-serif;
-            font-size:.9rem; letter-spacing:1.5px; cursor:pointer;
-            transition:all .3s;
-        }
-        .restart-btn:hover, .restart-btn:active {
-            background:rgba(191,95,255,.15);
-            box-shadow:var(--glow-violet);
-        }
-
-        /* ── FOOTER ── */
+        
         .footer {
-            text-align:center; padding:16px 0 24px;
-            font-family:'Orbitron', sans-serif;
-            font-size:.65rem; letter-spacing:3px;
-            color:rgba(255,255,255,.3);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
         }
-        .footer span { color:var(--cyan); opacity:.6; }
-
-        /* ── OVERLAY FLASH ── */
-        #flash {
-            position:fixed; inset:0; z-index:50; pointer-events:none;
-            background:radial-gradient(circle,rgba(0,243,255,.2) 0%,transparent 70%);
-            opacity:0; transition:opacity .3s;
+        
+        .url {
+            font-family: 'Orbitron', sans-serif;
+            font-size: var(--font-size-small);
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 2px;
         }
-        #flash.active { opacity:1; }
-
-        /* ── FLOAT PARTICLES ── */
-        .float-particle {
-            position:fixed; border-radius:50%; pointer-events:none;
-            animation:floatUp var(--d,12s) linear infinite;
-            z-index:1; opacity:0;
+        
+        .signature {
+            color: var(--orange);
+            font-family: 'Orbitron', sans-serif;
+            font-size: var(--font-size-small);
+            letter-spacing: 2px;
+            text-shadow: var(--neon-glow);
         }
-        @keyframes floatUp {
-            0%  {transform:translateY(110vh) scale(.4); opacity:0}
-            20% {opacity:.7}
-            80% {opacity:.4}
-            100%{transform:translateY(-10vh) scale(1.1); opacity:0}
+        
+        .enter-btn {
+            background: transparent;
+            border: 3px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            padding: 18px 40px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: var(--font-size-medium);
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 35px;
         }
-
-        /* ── TOAST ── */
-        #toast {
-            position:fixed; bottom:80px; left:50%; transform:translateX(-50%);
-            background:linear-gradient(135deg,var(--green),var(--cyan));
-            color:#07091A; font-family:'Orbitron', sans-serif;
-            font-size:.85rem; letter-spacing:1px; font-weight:700;
-            padding:12px 28px; border-radius:30px; z-index:100;
-            opacity:0; transition:opacity .3s; pointer-events:none;
-            box-shadow:var(--glow-green);
+        
+        .enter-btn:hover, .enter-btn:active {
+            background: rgba(0, 243, 255, 0.1);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
         }
-        #toast.show { opacity:1; }
-
-        /* scrollbar */
-        ::-webkit-scrollbar { width:4px; }
-        ::-webkit-scrollbar-track { background:transparent; }
-        ::-webkit-scrollbar-thumb { background:rgba(0,243,255,.3); border-radius:2px; }
+        
+        .enter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.4), transparent);
+            transition: all 0.5s ease;
+        }
+        
+        .enter-btn:hover::before, .enter-btn:active::before {
+            left: 100%;
+        }
+        
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(0, 243, 255, 0.6);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100%) scale(0.5);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100%) scale(1.2);
+                opacity: 0;
+            }
+        }
+        
+        .glow-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--neon-cyan), 
+                transparent);
+            filter: drop-shadow(0 0 5px var(--neon-cyan));
+            animation: scan 8s infinite linear;
+            z-index: 1;
+        }
+        
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            50% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        
+        /* TIMEMACHINE Interface Styles */
+        .timemachine-interface {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .questions-form {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--green);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 0 20px var(--green);
+            margin: 0 auto;
+            max-width: 800px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: var(--white);
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .input-with-button {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .input-with-button input, 
+        .input-with-button textarea, 
+        .input-with-button select {
+            flex: 1;
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid var(--green);
+            border-radius: 8px;
+            color: var(--white);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--blue);
+            box-shadow: 0 0 10px var(--blue);
+        }
+        
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        
+        .random-btn {
+            background: var(--orange);
+            color: var(--bg);
+            border: none;
+            border-radius: 8px;
+            padding: 10px 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        
+        .random-btn:hover {
+            background: var(--yellow);
+            transform: translateY(-2px);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(90deg, var(--green), var(--blue));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px var(--green);
+        }
+        
+        /* Summary Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #121240, #1a1a5a);
+            width: 90%;
+            max-width: 800px;
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid var(--violet);
+            box-shadow: 0 0 40px rgba(143, 0, 255, 0.5);
+            max-height: 90vh;
+            overflow-y: auto;
+            font-family: 'Rajdhani', sans-serif;
+            position: relative;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--blue);
+            padding-bottom: 15px;
+        }
+        
+        .modal-header h2 {
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, var(--violet), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .close-btn {
+            background: var(--red);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .close-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .user-position {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--yellow);
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .summary-section {
+            background: rgba(0,0,0,0.4);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .summary-section h3 {
+            font-size: 1.3rem;
+            color: var(--green);
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(69, 222, 18, 0.3);
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .summary-text {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: var(--text);
+        }
+        
+        .final-submit-btn {
+            background: linear-gradient(90deg, var(--violet), var(--blue));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .final-submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px var(--violet);
+        }
+        
+        /* Time Machine Effect Overlay */
+        .time-machine-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 10%, #000 70%);
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease;
+        }
+        
+        .time-machine-effect.active {
+            opacity: 0.7;
+        }
+        
+        .time-machine-effect::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200vmax;
+            height: 200vmax;
+            background: repeating-conic-gradient(from 0deg, #00f3ff 0deg 10deg, transparent 10deg 20deg);
+            animation: spin 2s linear infinite;
+            transform: translate(-50%, -50%);
+        }
+        
+        @keyframes spin {
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+        
+        /* Random Text Effects */
+        .random-text-effect {
+            position: absolute;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            pointer-events: none;
+            z-index: 5;
+            animation: fadeOut 3s forwards;
+        }
+        
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1.5rem;
+            }
+            
+            .enter-btn {
+                padding: 15px 35px;
+                font-size: 1.6rem;
+            }
+            
+            .terminal-window {
+                height: 250px;
+            }
+            
+            .questions-form {
+                padding: 15px;
+            }
+            
+            .input-with-button {
+                flex-direction: column;
+            }
+            
+            .random-btn {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
-
-<div id="starfield"></div>
-<div class="scanline"></div>
-<div id="flash"></div>
-<div id="toast">✅ PROMPT COPIED!</div>
-
-<!-- ══ VORTEX OVERLAY ══ -->
-<div id="vortexOverlay"></div>
-
-<!-- ══ TERMINAL OVERLAY ══ -->
-<div id="terminalOverlay">
-    <div class="term-box">
-        <div class="term-bar">
-            <div class="term-dot td-r"></div>
-            <div class="term-dot td-y"></div>
-            <div class="term-dot td-g"></div>
-            <div class="term-title">AKARSH'S TIME MACHINE — TERMINAL</div>
-        </div>
-        <div class="term-body" id="termBody"></div>
-    </div>
-</div>
-
-<div id="wrapper">
-
-    <!-- ══ SPLASH ══ -->
-    <div id="splash">
-        <div class="badge">✦ IPNOTEC CORP ✦ INTERACTIVE EXPERIENCE ✦</div>
-
-        <div class="logo-title">AKARSH'S<br>TIME MACHINE</div>
-        <div class="logo-sub">BUILD YOUR WORLD</div>
-
-        <div class="hypno-wrap">
-            <svg class="hypno-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <radialGradient id="rg1" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%"   stop-color="#00F3FF" stop-opacity="0.9"/>
-                        <stop offset="40%"  stop-color="#BF5FFF" stop-opacity="0.6"/>
-                        <stop offset="100%" stop-color="#07091A" stop-opacity="0"/>
-                    </radialGradient>
-                </defs>
-                <g class="ring-a">
-                    <circle cx="110" cy="110" r="100" fill="none" stroke="#FF0000" stroke-width="1.5" stroke-dasharray="18 10" opacity=".7"/>
-                    <circle cx="110" cy="110" r="88"  fill="none" stroke="#FF6900" stroke-width="1.5" stroke-dasharray="16 12" opacity=".75"/>
-                </g>
-                <g class="ring-b">
-                    <circle cx="110" cy="110" r="76"  fill="none" stroke="#FFE600" stroke-width="2"   stroke-dasharray="14 10" opacity=".8"/>
-                    <circle cx="110" cy="110" r="64"  fill="none" stroke="#39FF14" stroke-width="2"   stroke-dasharray="12 10" opacity=".85"/>
-                </g>
-                <g class="ring-c">
-                    <circle cx="110" cy="110" r="52"  fill="none" stroke="#00F3FF" stroke-width="2.5" stroke-dasharray="10 8"  opacity=".9"/>
-                    <circle cx="110" cy="110" r="40"  fill="none" stroke="#0070C0" stroke-width="2.5" stroke-dasharray="8 8"   opacity=".9"/>
-                    <circle cx="110" cy="110" r="28"  fill="none" stroke="#BF5FFF" stroke-width="3"   stroke-dasharray="6 6"   opacity="1"/>
-                </g>
-                <g opacity=".2" stroke="#00F3FF" stroke-width="1">
-                    <line x1="110" y1="10"  x2="110" y2="210"/>
-                    <line x1="10"  y1="110" x2="210" y2="110"/>
-                    <line x1="39"  y1="39"  x2="181" y2="181"/>
-                    <line x1="181" y1="39"  x2="39"  y2="181"/>
-                </g>
-                <circle cx="110" cy="110" r="22" fill="url(#rg1)" opacity=".9"/>
-            </svg>
-            <div class="spin-ring sr1"></div>
-            <div class="spin-ring sr2"></div>
-            <div class="spin-ring sr3"></div>
-            <div class="spin-ring sr4"></div>
-            <div class="spin-ring sr5"></div>
-            <div class="hypno-center">⏰</div>
-        </div>
-
-        <p class="splash-desc">
-            Answer <strong>11 questions</strong> to build your very own world — then paste your story into
-            <strong>Gemini AI or ChatGPT</strong> to see amazing pictures! 🚀
-        </p>
-
-        <button class="big-btn" id="startBtn">⚡ ACTIVATE TIME MACHINE</button>
-
-        <div class="footer" style="padding-top:30px">
-            <span>IPNOTEC CORP</span> · AKARSH'S TIME MACHINE
-        </div>
-    </div>
-
-    <!-- ══ QUESTIONS ══ -->
-    <div id="questScreen">
-        <div class="q-header">
-            <h2>⚙️ BUILD YOUR WORLD</h2>
-            <p>Answer all 11 questions — use EXAMPLE or RANDOM for ideas!</p>
-        </div>
-        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-        <div id="cardsContainer"></div>
-        <button class="submit-all-btn" id="submitAllBtn">🌀 ACTIVATE TIME MACHINE →</button>
-        <div class="footer">
-            <span>IPNOTEC CORP</span> · AKARSH'S TIME MACHINE
-        </div>
-    </div>
-
-    <!-- ══ RESULT ══ -->
-    <div id="resultScreen">
-        <div class="result-header">
-            <span class="emoji">🎉</span>
-            <h2>YOUR WORLD IS READY!</h2>
-            <p>Here's the story you created — now make it come alive with AI pictures!</p>
-        </div>
-
-        <div class="result-card" id="summaryCard">
-            <h3>📖 YOUR WORLD SUMMARY</h3>
-            <p id="summaryText"></p>
-        </div>
-
-        <div class="copy-instruction">
-            <span class="ci-emoji">🤖</span>
-            <h3>HOW TO SEE YOUR WORLD AS A PICTURE</h3>
-            <p>
-                Press the big <strong>COPY</strong> button below, then open<br>
-                <strong>Gemini AI</strong> (gemini.google.com) or <strong>ChatGPT</strong> (chatgpt.com)<br>
-                and <strong>PASTE</strong> the text to get amazing pictures of your world! 🌟
-            </p>
-        </div>
-
-        <div class="result-card">
-            <h3>✨ YOUR AI IMAGE PROMPT (COPY THIS!)</h3>
-            <div class="prompt-box" id="promptBox"></div>
-        </div>
-
-        <button class="copy-btn" id="copyBtn">📋 COPY MY WORLD PROMPT</button>
-        <button class="restart-btn" id="restartBtn">🔄 BUILD A NEW WORLD</button>
-
-        <div class="footer">
-            <span>IPNOTEC CORP</span> · AKARSH'S TIME MACHINE
-        </div>
-    </div>
-
-</div>
-
-<script>
-/* ─── DATA ─── */
-const questions = [
-    {
-        q: "1. What year was it? 📅",
-        placeholder: "e.g. 3025, 500 BC, 1850",
-        examples: ["Year 3025 — far future with flying cars", "500 BC — ancient Rome with gladiators", "Year 2200 — space age with robots"],
-        randoms: ["Year 3025","500 BC","Year 2200","1850 – Steam Age","Year 50000","Year 1 AD","Prehistoric times – 10000 BC","Year 2077 – Cyberpunk"]
-    },
-    {
-        q: "2. What animals or people live there? 🦕",
-        placeholder: "e.g. dragons, dinosaurs, aliens, knights",
-        examples: ["Giant friendly dinosaurs and talking parrots","Space aliens with 4 arms and glowing eyes","Knights on horseback and magical wizards"],
-        randoms: ["Friendly dragons and unicorns","Dinosaurs of every kind","Space aliens with laser eyes","Knights and wizards","Giant robots and tiny fairies","Talking animals like lions and owls","Mermaids and sea creatures","Cowboys and wild horses"]
-    },
-    {
-        q: "3. What will you be doing there? 🏃",
-        placeholder: "e.g. flying, building, fighting, exploring",
-        examples: ["Flying through the sky on a dragon","Building the tallest tower in the universe","Exploring deep underwater caves with a submarine"],
-        randoms: ["Flying on a dragon","Exploring a jungle","Fighting space pirates","Building a giant robot","Riding dinosaurs","Solving magical puzzles","Sailing across galaxies","Running from volcanoes"]
-    },
-    {
-        q: "4. What device will everyone use? 📱",
-        placeholder: "e.g. smart watch, hologram phone, mind reader",
-        examples: ["A magic wristband that grants any wish","A holographic phone floating in the air","A tiny chip in your hand that controls everything"],
-        randoms: ["Hologram projector wristband","Telepathy headset","Jetpack controller","Magic wand computer","Eye display lenses","Voice-controlled floating tablet","Brain-connected smartwatch","Time-warp remote control"]
-    },
-    {
-        q: "5. Will there be villains — or just peace? ⚔️",
-        placeholder: "e.g. evil robots, dragon attackers, total peace",
-        examples: ["Evil robot army trying to steal all the energy","A wicked witch who puts everyone to sleep","Total peace — everyone lives in harmony and sings"],
-        randoms: ["Evil robot overlord army","Dark wizard casting evil spells","Space pirates raiding planets","Giant monsters destroying cities","Complete peace — a utopia","A tricky shapeshifter causing chaos","Volcanic demons from underground","Rival kingdoms in a cold war"]
-    },
-    {
-        q: "6. What will be the food source? 🍎",
-        placeholder: "e.g. floating farms, magic fruit trees, food printers",
-        examples: ["Giant floating farms in the clouds that grow rainbow fruits","3D food printers that print any meal in 5 seconds","Underground mushroom forests with glowing giant mushrooms"],
-        randoms: ["3D food printers","Floating sky farms","Underground mushroom forests","Underwater kelp gardens","Solar-powered food factories","Magic fruit trees that never run empty","Robot chefs cooking instantly","Hydroponic towers in every home"]
-    },
-    {
-        q: "7. What will be the water source? 💧",
-        placeholder: "e.g. rain collectors, underground rivers, ice planets",
-        examples: ["Massive towers that pull water straight from the clouds","Underground rivers running through glowing crystal caves","Giant ice mountains that melt slowly into rivers"],
-        randoms: ["Cloud-water extraction towers","Underground crystal rivers","Melting ice mountains","Ocean desalination plants","Water from distant comets","Rain collection domes","Atmospheric moisture harvesters","Magical springs that never dry up"]
-    },
-    {
-        q: "8. How will all the buildings look? 🏙️",
-        placeholder: "e.g. glass towers, tree houses, underground caves",
-        examples: ["Huge glass towers stretching into space with bridges between them","Cozy treehouses connected by rope bridges in a giant forest","Crystal domes floating above the ocean surface"],
-        randoms: ["Glass skyscrapers touching the clouds","Giant treehouses in enormous forests","Crystal domes floating on water","Underground cave cities glowing with crystals","Pyramid cities stacked 100 floors high","Rotating space-station rings","Bio-dome habitats covered in plants","Neon-lit steel megastructures"]
-    },
-    {
-        q: "9. How will your house look? 🏠",
-        placeholder: "e.g. a flying pod, a cave, a robot house",
-        examples: ["A flying pod-house that zooms anywhere you want","A cozy cave carved into a cliff with a waterfall outside","A smart robot house with walls that change colour whenever you want"],
-        randoms: ["A flying pod-house","A cozy cliff-side cave","A colour-changing smart house","A treehouse with a slide","An underwater bubble dome","A house built on a giant robot's back","A cloud cottage floating in the sky","A hidden volcano base"]
-    },
-    {
-        q: "10. Will there be schools — or will everyone already be super smart? 🎓",
-        placeholder: "e.g. hologram school, brain upload, knowledge chips",
-        examples: ["Hologram classrooms where you learn by living inside the lesson","Brain upload chips that instantly teach you anything in 10 seconds","Everyone is born knowing everything — no school needed!"],
-        randoms: ["Hologram adventure classrooms","Instant brain-upload chips","AI tutor robots for every child","Knowledge downloaded while you sleep","Zero schools — everyone is born smart","Space academies on distant planets","Learning by virtual reality adventures","Underground libraries with AI teachers"]
-    },
-    {
-        q: "11. Will you be holding something? 🔧",
-        placeholder: "e.g. a laser sword, a magic wand, a jetpack controller",
-        examples: ["A glowing laser sword that cuts through anything","A magic wand that grants 3 wishes per day","A super-smart smartwatch with a tiny AI inside"],
-        randoms: ["A glowing laser sword","A magic wish-granting wand","A jetpack remote control","A teleportation bracelet","A freeze-ray blaster","An invisibility cloak remote","A shape-shifting shield","A rocket-powered skateboard"]
-    }
-];
-
-/* ─── STARS ─── */
-(function createStars(){
-    const sf = document.getElementById('starfield');
-    for(let i=0;i<90;i++){
-        const s = document.createElement('div');
-        s.className='star';
-        const sz = Math.random()*2.5+.5;
-        s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${Math.random()*4+2}s;animation-delay:${Math.random()*5}s`;
-        sf.appendChild(s);
-    }
-})();
-
-/* ─── FLOAT PARTICLES ─── */
-(function createParticles(){
-    const colors=['var(--cyan)','var(--violet)','var(--green)','var(--yellow)','var(--pink)'];
-    for(let i=0;i<18;i++){
-        const p=document.createElement('div');
-        p.className='float-particle';
-        const sz=Math.random()*6+2;
-        p.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;background:${colors[i%colors.length]};--d:${Math.random()*14+8}s;animation-delay:${Math.random()*14}s;opacity:.6`;
-        document.body.appendChild(p);
-    }
-})();
-
-/* ─── FLASH ─── */
-function flash(){
-    const f=document.getElementById('flash');
-    f.classList.add('active');
-    setTimeout(()=>f.classList.remove('active'),400);
-}
-
-/* ─── TOAST ─── */
-function showToast(msg){
-    const t=document.getElementById('toast');
-    t.textContent=msg; t.classList.add('show');
-    setTimeout(()=>t.classList.remove('show'),2500);
-}
-
-/* ─── BUILD QUESTION CARDS ─── */
-function buildCards(){
-    const container=document.getElementById('cardsContainer');
-    container.innerHTML='';
-    questions.forEach((data,idx)=>{
-        const n=idx+1;
-        const isTA=(n===5||n===6||n===7);
-        const card=document.createElement('div');
-        card.className='q-card';
-        card.innerHTML=`
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
-                <div class="q-num">${n}</div>
+    <div class="time-machine-container">
+        <div class="time-machine-screen">
+            <div class="cyber-grid"></div>
+            
+            <div class="particles" id="particles"></div>
+            
+            <div class="glow-line" style="width: 80%; left: 10%"></div>
+            <div class="glow-line" style="width: 60%; left: 20%; animation-delay: -2s"></div>
+            
+            <!-- Time Machine Effect Overlay -->
+            <div class="time-machine-effect" id="timeMachineEffect"></div>
+            
+            <div class="main-content">
+                <div class="logo-section" id="logoSection">
+                    <h1>IPNOTEC TIMEMACHINE</h1>
+                    <div class="tagline">TIME TRAVEL STORY BUILDER</div>
+                    
+                    <button class="enter-btn" id="enterBtn">ACTIVATE TIMEMACHINE</button>
+                </div>
+                
+                <div class="terminal-window" id="terminalWindow">
+                    <div class="terminal-header">
+                        <div class="terminal-buttons">
+                            <div class="terminal-btn btn-red"></div>
+                            <div class="terminal-btn btn-yellow"></div>
+                            <div class="terminal-btn btn-green"></div>
+                        </div>
+                        <div class="terminal-title">IPNOTEC TIMEMACHINE TERMINAL</div>
+                        <div style="width: 46px;"></div>
+                    </div>
+                    <div class="terminal-body" id="terminalBody">
+                        <div class="command">> INITIALIZING TIMEMACHINE...</div>
+                        <div class="response">
+IPNOTEC TIMEMACHINE SYSTEM
+--------------------------
+LOADING TEMPORAL PARAMETERS...
+<span class="green">TIMELINE STABILIZED</span>
+                        </div>
+                        
+                        <div class="command">> DISPLAY TIMELINE OPTIONS</div>
+                        <div class="response">
+AVAILABLE TIME PERIODS:
+<span class="violet">ANCIENT ERA</span> - Pre-history to 500 CE
+<span class="indigo">MEDIEVAL ERA</span> - 500 to 1500 CE
+<span class="blue">RENAISSANCE</span> - 1500 to 1700 CE
+<span class="green">INDUSTRIAL</span> - 1700 to 1900 CE
+<span class="yellow">MODERN</span> - 1900 to 2000 CE
+<span class="orange">CONTEMPORARY</span> - 2000 to Present
+<span class="red">FUTURE</span> - Beyond Present Day
+                        </div>
+                        
+                        <div class="command">> CONNECT USER<span class="cursor"></span></div>
+                    </div>
+                </div>
+                
+                <!-- TIMEMACHINE Interface -->
+                <div class="timemachine-interface" id="timemachineInterface">
+                    <h2 class="section-title">BUILD YOUR TIMEMACHINE STORY</h2>
+                    <p class="section-subtitle">Answer these 10 questions to create your unique experience. Use the RANDOM buttons to generate ideas, and watch as IPNOTEC Engine weaves them into a cohesive narrative.</p>
+                    
+                    <div class="questions-form">
+                        <div class="form-group">
+                            <label>1. What era or time period do you want to experience?</label>
+                            <div class="input-with-button">
+                                <input type="text" id="q1" placeholder="e.g., 1920s, 2150, Ancient Rome">
+                                <button type="button" class="random-btn" onclick="generateRandomAnswer(1)">RANDOM</button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>2. What is the primary location or setting?</label>
+                            <div class="input-with-button">
+                                <input type="text" id="q2" placeholder="e.g., Paris, underwater city, alien planet">
+                                <button type="button" class="random-btn" onclick="generateRandomAnswer(2)">RANDOM</button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>3. What is the overall mood or atmosphere?</label>
+                            <div class="input-with-button">
+                                <input type="text" id="q3" placeholder="e.g., mysterious, futuristic, chaotic, serene">
+                                <button type="button" class="random-btn" onclick="generateRandomAnswer(3)">RANDOM</button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>4. What role will participants play in this world?</label>
+                            <div class="input-with-button">
+                                <input type="text" id="q4" placeholder="e.g., scientists, diplomats, artists, explorers">
+                                <button type="button" class="random-btn" onclick="generateRandomAnswer(4)">RANDOM</button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>5. What is the central challenge or conflict?</label>
+                            <div class="input-with-button">
+                                <textarea id="q5" placeholder="e.g., resource scarcity, political intrigue, technological crisis"></textarea>
+                                <button type="button" class="random-btn" onclick="generateRandomAnswer(5)">RANDOM</button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>6. What key technologies or magical elements exist?</label>
+                            <div class="input-with-button">
+                                <input type="text" id="q6" placeholder="e.g., steam power, crystal energy, neural interfaces">
+                                <button type="button" class="random-btn" onclick="generateRandomAnswer(6)">RANDOM</button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>7. What architectural style dominates the environment?</label>
+                            <div class="input-with-button">
+                                <input type="text" id="q7" placeholder="e.g., Gothic, Brutalist, Organic, Futuristic">
+                                <button type="button" class="random-btn" onclick="generateRandomAnswer(7)">RANDOM</button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>8. What sensory elements are most important?</label>
+                            <div class="input-with-button">
+                                <textarea id="q8" placeholder="e.g., ocean sounds, incense, neon lights, specific smells"></textarea>
+                                <button type="button" class="random-btn" onclick="generateRandomAnswer(8)">RANDOM</button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>9. What cultural elements should be prominent?</label>
+                            <div class="input-with-button">
+                                <textarea id="q9" placeholder="e.g., hierarchical society, artistic renaissance, tribal rituals"></textarea>
+                                <button type="button" class="random-btn" onclick="generateRandomAnswer(9)">RANDOM</button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>10. What would make this experience uniquely memorable?</label>
+                            <div class="input-with-button">
+                                <textarea id="q10" placeholder="Personal touches or specific moments you envision"></textarea>
+                                <button type="button" class="random-btn" onclick="generateRandomAnswer(10)">RANDOM</button>
+                            </div>
+                        </div>
+                        
+                        <button class="submit-btn" onclick="generateSummary()">SUBMIT TO TIMEMACHINE</button>
+                    </div>
+                </div>
+                
+                <div class="footer">
+                    <div class="url">IPNOTEC.VIP/TIMEMACHINE</div>
+                    <div class="signature">TIME TRAVEL ACTIVE</div>
+                </div>
             </div>
-            <label class="q-label" for="q${n}">${data.q}</label>
-            ${isTA
-                ? `<textarea class="q-input" id="q${n}" rows="2" placeholder="${data.placeholder}"></textarea>`
-                : `<input class="q-input" type="text" id="q${n}" placeholder="${data.placeholder}">`
-            }
-            <div class="btn-row">
-                <button class="ex-btn" onclick="showExample(${n})">💡 EXAMPLE</button>
-                <button class="rand-btn" onclick="randomAnswer(${n})">🎲 RANDOM</button>
+        </div>
+    </div>
+
+    <!-- Summary Modal -->
+    <div class="modal" id="summary-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>YOUR TIMEMACHINE STORY</h2>
+                <button class="close-btn" onclick="closeSummary()">&times;</button>
             </div>
-            <div class="ex-tip" id="ex${n}"></div>
-        `;
-        container.appendChild(card);
 
-        // progress tracking
-        const input=card.querySelector(`#q${n}`);
-        input.addEventListener('input',updateProgress);
-    });
-}
+            <div class="user-position" id="user-position">User 3/11</div>
+            
+            <div class="summary-section">
+                <h3>Your Theme</h3>
+                <p class="summary-text" id="theme-summary"></p>
+            </div>
+            
+            <div class="summary-section">
+                <h3>Your Character</h3>
+                <p class="summary-text" id="character-summary"></p>
+            </div>
 
-/* ─── PROGRESS ─── */
-function updateProgress(){
-    let filled=0;
-    for(let i=1;i<=11;i++){
-        const el=document.getElementById(`q${i}`);
-        if(el && el.value.trim()) filled++;
-    }
-    document.getElementById('progressFill').style.width=(filled/11*100)+'%';
-}
+            <div class="summary-section">
+                <h3>Your Story Experience</h3>
+                <p class="summary-text" id="story-summary"></p>
+            </div>
+            
+            <button class="final-submit-btn" onclick="finalSubmit()">CONFIRM & ACTIVATE TIMEMACHINE</button>
+        </div>
+    </div>
 
-/* ─── EXAMPLE ─── */
-function showExample(n){
-    flash();
-    const data=questions[n-1];
-    const ex=data.examples[Math.floor(Math.random()*data.examples.length)];
-    const tip=document.getElementById(`ex${n}`);
-    tip.innerHTML=`<strong>💡 Example answer:</strong> ${ex}`;
-    tip.classList.add('show');
-    setTimeout(()=>tip.classList.remove('show'),5000);
-}
+    <script>
+        // Story building data with expanded options
+        const storyData = {
+            eras: [
+                "Ancient Egypt (1250 BCE)", "Victorian London (1890)", "Renaissance Florence (1500)", 
+                "Wild West America (1870)", "Byzantine Empire (550)", "Ming Dynasty China (1400)",
+                "Future Mars Colony (2150)", "Cyberpunk Tokyo (2077)", "Post-Apocalyptic Wasteland (2089)",
+                "Utopian Society (2250)", "Medieval Europe (1350)", "Aztec Empire (1500)",
+                "Space Station Omega (2200)", "Prehistoric Ice Age (10000 BCE)", "Atlantis (Imaginary)",
+                "Roaring Twenties (1925)", "Ancient Rome (100 CE)", "Dinosaur Era (65 million BCE)",
+                "Cold War Era (1962)", "Ancient Greece (400 BCE)", "Feudal Japan (1600)",
+                "Colonial America (1776)", "Digital Revolution (1995)", "Age of Exploration (1492)"
+            ],
+            locations: [
+                "Grand Egyptian Palace", "Foggy London Streets", "Florentine Art Studios", 
+                "Dusty Frontier Town", "Byzantine Cathedral", "Imperial Chinese Garden",
+                "Martian Biodome", "Neon-lit Alleyways", "Deserted Urban Ruins",
+                "Floating City in Clouds", "Stone Castle Fortress", "Jungle Temple",
+                "Orbiting Space Station", "Glacial Cave System", "Underwater Crystal City",
+                "Speakeasy Jazz Club", "Roman Colosseum", "Volcanic Landscape",
+                "Nuclear Bunker", "Athenian Agora", "Samurai Dojo",
+                "Revolutionary War Camp", "Silicon Valley Office", "Caribbean Pirate Ship"
+            ],
+            moods: [
+                "Mysterious and enigmatic", "Elegant and sophisticated", "Artistic and creative",
+                "Rugged and adventurous", "Spiritual and divine", "Harmonious and balanced",
+                "Futuristic and technological", "Gritty and rebellious", "Desolate and haunting",
+                "Utopian and peaceful", "Chivalrous and honorable", "Ritualistic and mystical",
+                "Scientific and exploratory", "Primitive and survivalist", "Magical and enchanting",
+                "Jazzy and rebellious", "Imperial and powerful", "Prehistoric and dangerous",
+                "Tense and paranoid", "Philosophical and democratic", "Disciplined and honor-bound",
+                "Revolutionary and hopeful", "Innovative and chaotic", "Swashbuckling and free"
+            ],
+            roles: [
+                "Royal Advisor solving political intrigue", "Detective unraveling a mystery",
+                "Artist creating a masterpiece", "Sheriff maintaining order in a lawless town",
+                "Religious leader guiding the faithful", "Diplomat negotiating peace treaties",
+                "Scientist terraforming a new world", "Hacker fighting corporate control",
+                "Scavenger searching for resources", "Visionary building a perfect society",
+                "Knight on a noble quest", "Priest performing ancient rituals",
+                "Astronaut exploring the unknown", "Hunter surviving in a harsh world", "Mage wielding elemental powers",
+                "Jazz musician in a speakeasy", "Gladiator fighting for freedom", "Paleontologist documenting dinosaurs",
+                "Spy during a tense standoff", "Philosopher debating great ideas", "Ninja on a covert mission",
+                "Revolutionary leader", "Tech entrepreneur", "Pirate captain seeking treasure"
+            ],
+            challenges: [
+                "A prophecy foretelling doom that must be averted",
+                "A series of mysterious disappearances linked to high society",
+                "A rival artist threatening to expose a dangerous secret",
+                "A gang of outlaws planning to rob the town bank",
+                "A religious schism threatening to tear the empire apart",
+                "An assassination plot against the emperor that must be foiled",
+                "A malfunction in the life support system endangering the colony",
+                "A corporate conspiracy to control the population through technology",
+                "A deadly virus mutation that threatens the last survivors",
+                "A philosophical debate about the ethics of genetic modification",
+                "A dragon terrorizing the countryside that must be defeated",
+                "A celestial event that the priests believe will bring calamity",
+                "An alien signal that may be first contact or a threat",
+                "A rapidly approaching ice age that threatens all life",
+                "The fading magic that powers the city needs to be restored",
+                "Prohibition agents closing in on your secret club",
+                "A conspiracy to assassinate the Emperor",
+                "A volcanic eruption threatening the ecosystem",
+                "A nuclear standoff between superpowers",
+                "A plague sweeping through the city",
+                "A rival clan threatening your village",
+                "A crucial battle that will decide the revolution",
+                "A product launch that could make or break your company",
+                "A mutiny aboard your ship"
+            ],
+            technologies: [
+                "Hieroglyphic communication and primitive mechanics",
+                "Steam-powered inventions and early electricity",
+                "Perspective painting techniques and mechanical clocks",
+                "Revolvers, telegraphs, and railroad technology",
+                "Advanced architecture and religious relics",
+                "Gunpowder, paper, and intricate clockwork",
+                "AI companions, holographic interfaces, and terraforming tech",
+                "Cybernetic enhancements, VR simulations, and drones",
+                "Salvaged technology, makeshift weapons, and radiation filters",
+                "Genetic engineering, matter synthesizers, and teleportation",
+                "Swords, armor, and castle siege equipment",
+                "Astronomical observatories and ritual artifacts",
+                "Zero-gravity systems, laser tools, and alien tech",
+                "Primitive tools, fire, and animal domestication",
+                "Crystal energy, levitation, and elemental magic",
+                "Hidden radios, secret compartments, and bootlegging equipment",
+                "Aqueducts, concrete, and military engineering",
+                "Fossil extraction tools and field research equipment",
+                "Surveillance technology and cryptographic devices",
+                "Philosophical tools, scrolls, and democratic processes",
+                "Stealth technology, throwing stars, and martial arts",
+                "Muskets, printing presses, and revolutionary pamphlets",
+                "Computers, early internet, and disruptive software",
+                "Navigation tools, cannons, and sailing technology"
+            ],
+            architectures: [
+                "Pyramids and monumental stone structures",
+                "Ornate Victorian buildings with intricate ironwork",
+                "Renaissance palaces with domes and arches",
+                "Wooden frontier buildings with false fronts",
+                "Massive domed churches with golden mosaics",
+                "Pagodas, curved roofs, and walled compounds",
+                "Modular habitats with transparent aluminum domes",
+                "Megastructures with holographic advertisements",
+                "Crumbling skyscrapers and makeshift shelters",
+                "Organic structures grown from biological materials",
+                "Stone fortresses with moats and drawbridges",
+                "Step pyramids and ceremonial platforms",
+                "Modular stations with rotating gravity rings",
+                "Ice caves and mammoth bone huts",
+                "Crystalline structures that glow with inner light",
+                "Art Deco buildings with hidden passages",
+                "Colossal amphitheaters and aqueducts",
+                "Primitive huts and natural formations",
+                "Bunkers and fortified compounds",
+                "Classical temples and public spaces",
+                "Wooden castles and hidden villages",
+                "Colonial buildings and military forts",
+                "Modern office complexes and data centers",
+                "Wooden ships and port towns"
+            ],
+            sensory: [
+                "Desert heat, incense, and the sound of hieratic chants",
+                "Coal smoke, fog, and the clip-clop of horse carriages",
+                "Oil paints, marble dust, and the murmur of intellectual debate",
+                "Gunpowder, whiskey, and the twang of a saloon piano",
+                "Frankincense, candle wax, and Byzantine chanting",
+                "Tea, silk, and the delicate sounds of a guzheng",
+                "Recycled air, ozone, and the hum of machinery",
+                "Neon glow, rain, and the buzz of electricity",
+                "Dust, decay, and the howl of the wind through ruins",
+                "Fresh oxygen, floral scents, and calming ambient music",
+                "Wood smoke, roasted meat, and the clang of armor",
+                "Copál incense, ceremonial drums, and jungle sounds",
+                "Sterile cleanliness, metallic tang, and silence of space",
+                "Burning wood, animal hides, and cracking ice",
+                "Sea brine, ozone, and the harmonic hum of crystals",
+                "Cigarette smoke, jazz music, and whispered conversations",
+                "Sweat, sand, and the roar of the crowd",
+                "Humid air, exotic plants, and dinosaur calls",
+                "Cold concrete, radio static, and tense silence",
+                "Olive trees, philosophical debates, and marble",
+                "Cherry blossoms, bamboo forests, and meditation bells",
+                "Gunpowder, campfires, and revolutionary speeches",
+                "Coffee, keyboard clicks, and startup pitches",
+                "Salt air, creaking wood, and sea shanties"
+            ],
+            cultures: [
+                "Pharaoh worship, elaborate burial rituals, and polytheism",
+                "Strict social hierarchy, afternoon tea, and moral codes",
+                "Humanist philosophy, patronage system, and scientific inquiry",
+                "Frontier justice, individualism, and saloon culture",
+                "Imperial ceremony, Orthodox Christianity, and divine rulership",
+                "Confucian values, imperial examinations, and ancestor worship",
+                "Scientific meritocracy, resource-based economy, and colony unity",
+                "Corporate dominance, body modification, and information warfare",
+                "Tribal alliances, resource scarcity, and survivalist mentality",
+                "Post-scarcity abundance, artistic expression, and consensus governance",
+                "Feudal loyalty, chivalric code, and religious devotion",
+                "Astrological belief, human sacrifice, and warrior culture",
+                "International cooperation, scientific discovery, and deep space protocol",
+                "Animism, hunter-gatherer society, and oral traditions",
+                "Elemental worship, crystal magic, and underwater adaptation",
+                "Flapper culture, secret societies, and prohibition",
+                "Imperial cult, gladiatorial games, and senate politics",
+                "Tribal hierarchies, shamanism, and survival of the fittest",
+                "Espionage, ideological conflict, and brinkmanship",
+                "Democratic ideals, philosophical schools, and city-state rivalry",
+                "Bushido code, honor rituals, and clan loyalty",
+                "Enlightenment ideals, revolutionary fervor, and independence",
+                "Tech culture, disruption, and rapid innovation",
+                "Pirate codes, nautical superstitions, and treasure hunting"
+            ],
+            memorability: [
+                "Witnessing a celestial alignment that occurs once every thousand years",
+                "Solving a mystery that reveals a shocking truth about society",
+                "Creating a work of art that will define an entire era",
+                "Facing a moral dilemma that tests your deepest convictions",
+                "Experiencing a divine revelation that changes your worldview",
+                "Participating in a ceremony that connects you to ancient traditions",
+                "Making first contact with an alien intelligence",
+                "Uncovering a conspiracy that reaches the highest levels of power",
+                "Finding hope and humanity in the most desperate circumstances",
+                "Witnessing the birth of a new form of consciousness",
+                "Proving your worth in a trial by combat with high stakes",
+                "Channeling ancient powers during a ritual at a sacred site",
+                "Navigating a crisis that threatens the survival of your community",
+                "Discovering a lost technology that could change the future",
+                "Experiencing a moment of pure magic that defies all explanation",
+                "Playing a legendary jazz solo that becomes immortalized",
+                "Winning your freedom in the arena against impossible odds",
+                "Documenting a species thought to be extinct for millions of years",
+                "Preventing a global catastrophe through careful diplomacy",
+                "Participating in the birth of democracy",
+                "Completing a mission that ensures your clan's survival",
+                "Signing a document that will change the course of history",
+                "Launching a product that revolutionizes how people live",
+                "Discovering a treasure that rewrites history"
+            ]
+        };
 
-/* ─── RANDOM ─── */
-function randomAnswer(n){
-    flash();
-    const data=questions[n-1];
-    const r=data.randoms[Math.floor(Math.random()*data.randoms.length)];
-    const el=document.getElementById(`q${n}`);
-    el.value=r;
-    el.style.borderColor='var(--orange)';
-    setTimeout(()=>el.style.borderColor='',800);
-    updateProgress();
-}
+        // Current story state
+        let currentStory = {
+            theme: "",
+            character: "",
+            narrative: ""
+        };
 
-/* ─── COLLECT ANSWERS ─── */
-function collectAnswers(){
-    const a=[];
-    for(let i=1;i<=11;i++) a.push((document.getElementById(`q${i}`)||{value:''}).value.trim());
-    return a;
-}
+        // Random text effects
+        const randomTexts = [
+            "TEMPORAL FLUX DETECTED", "TIMELINE CONVERGENCE", "QUANTUM ENTANGLEMENT ACTIVE",
+            "CHRONAL ENERGY SURGE", "PARADOX PROTOCOL ENGAGED", "TIME STREAM STABILIZING",
+            "ALTERNATE REALITY INTERFACE", "HISTORICAL ANOMALY DETECTED", "FUTURE ECHOES RECEIVED",
+            "PAST IMPRINTS SYNCHRONIZED", "TIME VORTEX FORMING", "DIMENSIONAL GATEWAY OPEN",
+            "TEMPORAL COORDINATES LOCKED", "REALITY MATRIX SHIFTING", "TIME CRYSTAL ACTIVATED",
+            "CHRONON FIELD STABILIZED", "PARADOX CONTAINMENT ACTIVE", "TIMELINE INTEGRITY SECURE",
+            "QUANTUM COHERENCE ACHIEVED", "TEMPORAL NAVIGATION ONLINE", "TIME DILATION EFFECT",
+            "SPACE-TIME CONTINUUM INTACT", "CHRONAL SYNCHRONIZATION COMPLETE"
+        ];
 
-/* ─── GENERATE SUMMARY ─── */
-function generateSummary(a){
-    var s = '🌍 My world is set in ' + (a[0]||'an unknown time') + '. ';
-    if(a[1])  s += 'You will meet ' + a[1] + ' there. ';
-    if(a[2])  s += 'I will be doing this: ' + a[2] + '. ';
-    if(a[3])  s += 'Everyone uses ' + a[3] + ' as their main device. ';
-    if(a[4])  s += 'As for danger: ' + a[4] + '. ';
-    if(a[5])  s += 'People eat from ' + a[5] + '. ';
-    if(a[6])  s += 'Water comes from ' + a[6] + '. ';
-    if(a[7])  s += 'Buildings look like ' + a[7] + '. ';
-    if(a[8])  s += 'My house is ' + a[8] + '. ';
-    if(a[9])  s += 'For learning: ' + a[9] + '. ';
-    if(a[10]) s += 'And I am holding ' + a[10] + '! ';
-    s += 'This is the world Akarsh\'s Time Machine built! 🚀';
-    return s;
-}
-
-/* ─── GENERATE AI PROMPT ─── */
-function generatePrompt(a){
-    var n = '\n';
-    var s = 'Create a detailed, colorful, cinematic illustration of this world:' + n + n;
-    s += 'TIME PERIOD: '           + (a[0]||'Unknown era')            + n;
-    s += 'INHABITANTS: '           + (a[1]||'unknown creatures')       + n;
-    s += 'MAIN CHARACTER ACTION: ' + (a[2]||'exploring')               + n;
-    s += 'TECHNOLOGY DEVICE: '     + (a[3]||'a futuristic gadget')     + n;
-    s += 'CONFLICT OR PEACE: '     + (a[4]||'peaceful land')           + n;
-    s += 'FOOD SOURCE: '           + (a[5]||'magical farms')           + n;
-    s += 'WATER SOURCE: '          + (a[6]||'crystal springs')         + n;
-    s += 'BUILDINGS: '             + (a[7]||'futuristic structures')   + n;
-    s += 'MY HOUSE: '              + (a[8]||'a cozy home')             + n;
-    s += 'EDUCATION: '             + (a[9]||'advanced learning')       + n;
-    s += 'HELD ITEM: '             + (a[10]||'a magical tool')         + n + n;
-    s += 'Style: vibrant, epic, kid-friendly sci-fi fantasy illustration, ultra-detailed, glowing colours, wide cinematic shot. Make it look like a movie poster for a childrens adventure.';
-    return s;
-}
-
-/* ─── SUBMIT ─── */
-document.getElementById('submitAllBtn').addEventListener('click',function(){
-    const a=collectAnswers();
-    const empty=a.filter(x=>!x).length;
-    if(empty>0){
-        showToast(`⚠️ Please answer all ${empty} remaining question${empty>1?'s':''}!`);
-        // scroll to first empty
-        for(let i=1;i<=11;i++){
-            const el=document.getElementById(`q${i}`);
-            if(el && !el.value.trim()){
-                el.scrollIntoView({behavior:'smooth',block:'center'});
-                el.focus();
-                el.style.borderColor='var(--red)';
-                setTimeout(()=>el.style.borderColor='',2000);
-                break;
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for(let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = particle.style.height = 
+                    Math.random() * 6 + 3 + 'px';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                container.appendChild(particle);
             }
         }
-        return;
-    }
-    flash();
-    document.getElementById('summaryText').textContent=generateSummary(a);
-    document.getElementById('promptBox').textContent=generatePrompt(a);
-    document.getElementById('questScreen').style.display='none';
-    document.getElementById('resultScreen').style.display='block';
-    window.scrollTo({top:0,behavior:'smooth'});
-});
+        
+        // Terminal animation
+        function typeWriter(text, element, speed, callback) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function typing() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typing, speed);
+                } else if (callback) {
+                    callback();
+                }
+            }
+            
+            typing();
+        }
+        
+        // Time Machine Sound Effect
+        function playTimeMachineSound() {
+            // Create audio context
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            // Create an oscillator
+            const oscillator = audioContext.createOscillator();
+            oscillator.type = 'sawtooth';
+            oscillator.frequency.setValueAtTime(110, audioContext.currentTime); // A low frequency
+            oscillator.frequency.exponentialRampToValueAtTime(880, audioContext.currentTime + 1); // Rise to a higher frequency
 
-/* ─── COPY ─── */
-document.getElementById('copyBtn').addEventListener('click',function(){
-    const text=document.getElementById('promptBox').textContent;
-    if(navigator.clipboard){
-        navigator.clipboard.writeText(text).then(()=>{
-            this.textContent='✅ COPIED! NOW PASTE IN GEMINI OR CHATGPT!';
-            this.classList.add('copied');
-            showToast('✅ PROMPT COPIED!');
-            setTimeout(()=>{
-                this.textContent='📋 COPY MY WORLD PROMPT';
-                this.classList.remove('copied');
-            },4000);
+            // Create a gain node to control the volume
+            const gainNode = audioContext.createGain();
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+
+            // Connect the oscillator to the gain node and the gain node to the destination
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            // Start the oscillator
+            oscillator.start();
+            // Stop the oscillator after 1 second
+            oscillator.stop(audioContext.currentTime + 1);
+        }
+        
+        // Create random text effect
+        function createRandomTextEffect() {
+            const text = randomTexts[Math.floor(Math.random() * randomTexts.length)];
+            const effect = document.createElement('div');
+            effect.className = 'random-text-effect';
+            effect.textContent = text;
+            effect.style.left = Math.random() * 80 + 10 + '%';
+            effect.style.top = Math.random() * 80 + 10 + '%';
+            effect.style.color = getRandomColor();
+            effect.style.fontSize = (Math.random() * 10 + 14) + 'px';
+            effect.style.textShadow = `0 0 10px ${getRandomColor()}`;
+            
+            document.querySelector('.time-machine-screen').appendChild(effect);
+            
+            // Remove after animation completes
+            setTimeout(() => {
+                effect.remove();
+            }, 3000);
+        }
+        
+        // Get random color from the VIBGYOR palette
+        function getRandomColor() {
+            const colors = [
+                '#8F00FF', '#0070C0', '#00B0F0', 
+                '#00FF00', '#FFFF00', '#FF6900', '#FF0000'
+            ];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+        
+        // Generate random answer based on question number
+        function generateRandomAnswer(questionNum) {
+            // Play sound effect
+            playTimeMachineSound();
+            
+            // Activate time machine effect
+            const effect = document.getElementById('timeMachineEffect');
+            effect.classList.add('active');
+            setTimeout(() => {
+                effect.classList.remove('active');
+            }, 1000);
+            
+            // Create random text effects
+            for(let i = 0; i < 3; i++) {
+                setTimeout(() => createRandomTextEffect(), i * 300);
+            }
+            
+            const questionKeys = [
+                'eras', 'locations', 'moods', 'roles', 'challenges', 
+                'technologies', 'architectures', 'sensory', 'cultures', 'memorability'
+            ];
+            
+            const key = questionKeys[questionNum - 1];
+            const randomIndex = Math.floor(Math.random() * storyData[key].length);
+            const answer = storyData[key][randomIndex];
+            
+            // Set the value in the input/textarea
+            const element = document.getElementById(`q${questionNum}`);
+            element.value = answer;
+            
+            // If this is question 1, update subsequent random answers to be thematically consistent
+            if (questionNum === 1) {
+                updateThematicConsistency(randomIndex);
+            }
+        }
+
+        // Update answers to maintain thematic consistency
+        function updateThematicConsistency(themeIndex) {
+            // For a more advanced implementation, we would adjust subsequent
+            // random answers based on the selected theme
+            // For now, we'll just log the theme index
+            console.log(`Theme index: ${themeIndex}`);
+        }
+
+        // Generate the story summary
+        function generateSummary() {
+            // Play sound effect
+            playTimeMachineSound();
+            
+            // Activate time machine effect
+            const effect = document.getElementById('timeMachineEffect');
+            effect.classList.add('active');
+            
+            // Create multiple random text effects
+            for(let i = 0; i < 5; i++) {
+                setTimeout(() => createRandomTextEffect(), i * 200);
+            }
+            
+            // Collect all answers
+            const answers = [];
+            for (let i = 1; i <= 10; i++) {
+                const element = document.getElementById(`q${i}`);
+                answers.push(element.value.trim());
+            }
+            
+            // Check if all questions are answered
+            if (answers.some(answer => answer === '')) {
+                alert('Please answer all questions or use the RANDOM buttons to generate answers.');
+                effect.classList.remove('active');
+                return;
+            }
+            
+            // Generate a random user position (1-11)
+            const userPosition = Math.floor(Math.random() * 11) + 1;
+            document.getElementById('user-position').textContent = `User ${userPosition}/11`;
+            
+            // Generate theme summary
+            const themeSummary = `You'll experience ${answers[0]} in ${answers[1]}, with a ${answers[2]} atmosphere. The architecture is characterized by ${answers[6]} styles, and the culture emphasizes ${answers[8]}.`;
+            document.getElementById('theme-summary').textContent = themeSummary;
+            
+            // Generate character summary
+            const characterSummary = `You will take on the role of ${answers[3]}, facing ${answers[4]}. Your world features ${answers[5]}, and your senses will be filled with ${answers[7]}.`;
+            document.getElementById('character-summary').textContent = characterSummary;
+            
+            // Generate story summary
+            const storySummary = `The IPNOTEC Engine will weave your inputs into an immersive narrative where ${answers[9]}. As ${answers[3]} in ${answers[1]} during ${answers[0]}, you'll navigate ${answers[4]} using ${answers[5]} while experiencing the ${answers[2]} atmosphere filled with ${answers[7]}. The ${answers[6]} architecture and ${answers[8]} cultural elements will create a truly unique experience that will be ${answers[9]}.`;
+            document.getElementById('story-summary').textContent = storySummary;
+            
+            // Store the current story
+            currentStory = {
+                theme: themeSummary,
+                character: characterSummary,
+                narrative: storySummary
+            };
+            
+            // Show the modal after a delay to allow effects to play
+            setTimeout(() => {
+                effect.classList.remove('active');
+                document.getElementById('summary-modal').style.display = 'flex';
+            }, 1500);
+        }
+
+        // Close the summary modal
+        function closeSummary() {
+            document.getElementById('summary-modal').style.display = 'none';
+        }
+
+        // Final submission
+        function finalSubmit() {
+            // Play sound effect
+            playTimeMachineSound();
+            
+            // Activate time machine effect
+            const effect = document.getElementById('timeMachineEffect');
+            effect.classList.add('active');
+            
+            // Create multiple random text effects
+            for(let i = 0; i < 7; i++) {
+                setTimeout(() => createRandomTextEffect(), i * 150);
+            }
+            
+            setTimeout(() => {
+                effect.classList.remove('active');
+                alert('Your story has been submitted to the IPNOTEC Engine! You will be matched with other participants to create your TIMEMACHINE experience.');
+                closeSummary();
+                
+                // In a real application, this would send the data to a server
+                console.log('Story submitted:', currentStory);
+            }, 2000);
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            
+            const enterBtn = document.getElementById('enterBtn');
+            const terminalWindow = document.getElementById('terminalWindow');
+            const terminalBody = document.getElementById('terminalBody');
+            const logoSection = document.getElementById('logoSection');
+            const timemachineInterface = document.getElementById('timemachineInterface');
+            
+            // Hide terminal and interface initially
+            terminalWindow.style.display = 'none';
+            timemachineInterface.style.display = 'none';
+            
+            enterBtn.addEventListener('click', function() {
+                // Play sound effect
+                playTimeMachineSound();
+                
+                // Activate time machine effect
+                const effect = document.getElementById('timeMachineEffect');
+                effect.classList.add('active');
+                
+                // Create multiple random text effects
+                for(let i = 0; i < 5; i++) {
+                    setTimeout(() => createRandomTextEffect(), i * 300);
+                }
+                
+                // Hide button and show terminal
+                setTimeout(() => {
+                    logoSection.style.display = 'none';
+                    terminalWindow.style.display = 'block';
+                    effect.classList.remove('active');
+                    
+                    // Scroll to bottom of terminal
+                    terminalBody.scrollTop = terminalBody.scrollHeight;
+                    
+                    // After a delay, simulate typing the next command
+                    setTimeout(() => {
+                        const cursor = document.querySelector('.cursor');
+                        if (cursor) cursor.style.display = 'none';
+                        
+                        const newCommand = document.createElement('div');
+                        newCommand.className = 'command';
+                        newCommand.textContent = '> CONNECT USER';
+                        terminalBody.appendChild(newCommand);
+                        
+                        const newResponse = document.createElement('div');
+                        newResponse.className = 'response';
+                        terminalBody.appendChild(newResponse);
+                        
+                        typeWriter(
+                            "USER CONNECTED\n" +
+                            "------------------\n" +
+                            "ID: IPN-TM-" + Math.floor(100000 + Math.random() * 900000) + "\n" +
+                            "STATUS: <span class=\"green\">ACTIVE</span>\n\n" +
+                            "> TIMEMACHINE INTERFACE READY",
+                            newResponse,
+                            40,
+                            function() {
+                                // Add blinking cursor at the end
+                                const cursor = document.createElement('span');
+                                cursor.className = 'cursor';
+                                newResponse.appendChild(cursor);
+                                
+                                // Scroll to bottom
+                                terminalBody.scrollTop = terminalBody.scrollHeight;
+                                
+                                // After a delay, show the timemachine interface
+                                setTimeout(() => {
+                                    terminalWindow.style.display = 'none';
+                                    timemachineInterface.style.display = 'block';
+                                }, 2000);
+                            }
+                        );
+                    }, 1000);
+                }, 1500);
+            });
+            
+            // Add hover effects to buttons
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
         });
-    } else {
-        // fallback
-        const ta=document.createElement('textarea');
-        ta.value=text; document.body.appendChild(ta);
-        ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-        this.textContent='✅ COPIED!'; this.classList.add('copied');
-        showToast('✅ PROMPT COPIED!');
-        setTimeout(()=>{this.textContent='📋 COPY MY WORLD PROMPT';this.classList.remove('copied');},4000);
-    }
-});
-
-/* ─── RESTART ─── */
-document.getElementById('restartBtn').addEventListener('click',function(){
-    flash();
-    document.getElementById('resultScreen').style.display='none';
-    buildCards();
-    updateProgress();
-    document.getElementById('questScreen').style.display='block';
-    window.scrollTo({top:0,behavior:'smooth'});
-});
-
-/* ─── VIBGYOR BURST TEXTS ─── */
-const burstWords = [
-    "TEMPORAL FLUX DETECTED","TIMELINE CONVERGENCE","QUANTUM ENTANGLEMENT ACTIVE",
-    "CHRONAL ENERGY SURGE","PARADOX PROTOCOL ENGAGED","TIME STREAM STABILIZING",
-    "ALTERNATE REALITY INTERFACE","HISTORICAL ANOMALY DETECTED","FUTURE ECHOES RECEIVED",
-    "PAST IMPRINTS SYNCHRONIZED","TIME VORTEX FORMING","DIMENSIONAL GATEWAY OPEN",
-    "TEMPORAL COORDINATES LOCKED","REALITY MATRIX SHIFTING","TIME CRYSTAL ACTIVATED",
-    "CHRONON FIELD STABILIZED","CHRONAL SYNCHRONIZATION COMPLETE","TIME DILATION EFFECT"
-];
-const burstColors = ['#00F3FF','#BF5FFF','#39FF14','#FFE600','#FF8C00','#FF0000','#FF6EB4'];
-
-function fireBurst(count){
-    for(let i=0;i<count;i++){
-        setTimeout(()=>{
-            var el=document.createElement('div');
-            el.className='burst-text';
-            el.textContent=burstWords[Math.floor(Math.random()*burstWords.length)];
-            var col=burstColors[Math.floor(Math.random()*burstColors.length)];
-            el.style.left=(Math.random()*80+5)+'%';
-            el.style.top=(Math.random()*75+5)+'%';
-            el.style.color=col;
-            el.style.fontSize=(Math.random()*8+11)+'px';
-            el.style.textShadow='0 0 12px '+col;
-            document.body.appendChild(el);
-            setTimeout(function(){ el.remove(); },2500);
-        }, i*220);
-    }
-}
-
-/* ─── SOUND ─── */
-function playVortexSound(){
-    try {
-        const ctx=new (window.AudioContext||window.webkitAudioContext)();
-        const osc=ctx.createOscillator();
-        const gain=ctx.createGain();
-        osc.type='sawtooth';
-        osc.frequency.setValueAtTime(110,ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(880,ctx.currentTime+1.2);
-        gain.gain.setValueAtTime(0.12,ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+1.2);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime+1.2);
-    } catch(e){}
-}
-
-/* ─── TERMINAL TYPEWRITER ─── */
-function runTerminal(cb){
-    const overlay=document.getElementById('terminalOverlay');
-    const body=document.getElementById('termBody');
-    overlay.classList.add('show');
-    body.innerHTML='';
-
-    var lines=[
-        {t:30,  html:'<span class="t-green">> INITIALIZING AKARSH\'S TIME MACHINE...</span>\n'},
-        {t:600, html:'IPNOTEC CORP — TEMPORAL ENGINE v3.0\n'},
-        {t:900, html:'─────────────────────────────────\n'},
-        {t:1200,html:'LOADING TEMPORAL PARAMETERS... <span class="t-green">OK</span>\n'},
-        {t:1600,html:'TIMELINE INTEGRITY CHECK... <span class="t-green">PASSED</span>\n'},
-        {t:2000,html:'QUANTUM COHERENCE... <span class="t-green">STABLE</span>\n'},
-        {t:2400,html:'<span class="t-green">> CONNECT USER</span>\n'},
-        {t:2800,html:'USER CONNECTED\n──────────────\n'},
-        {t:3100,html:'ID: IPN-TM-'+Math.floor(100000+Math.random()*900000)+'\n'},
-        {t:3400,html:'STATUS: <span class="t-green">ACTIVE</span>\n'},
-        {t:3700,html:'\n<span class="t-cyan">> TIME MACHINE INTERFACE READY</span> <span class="t-blink"></span>'}
-    ];
-
-    lines.forEach(({t,html})=>{
-        setTimeout(()=>{
-            body.innerHTML+=html;
-            body.scrollTop=body.scrollHeight;
-        },t);
-    });
-
-    setTimeout(()=>{
-        overlay.classList.remove('show');
-        cb();
-    },5000);
-}
-
-/* ─── START ─── */
-document.getElementById('startBtn').addEventListener('click',function(){
-    playVortexSound();
-
-    // 1 — fire vortex overlay
-    const vo=document.getElementById('vortexOverlay');
-    vo.classList.add('active');
-
-    // 2 — burst text salvo
-    fireBurst(7);
-
-    // 3 — after 1.8s vortex fades, terminal takes over
-    setTimeout(()=>{
-        vo.classList.remove('active');
-        document.getElementById('splash').style.display='none';
-
-        // terminal sequence, then show questions
-        runTerminal(()=>{
-            buildCards();
-            updateProgress();
-            document.getElementById('questScreen').style.display='block';
-            window.scrollTo({top:0,behavior:'smooth'});
-        });
-    },1800);
-});
-</script>
+    </script>
 </body>
 </html>
